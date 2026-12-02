@@ -2,50 +2,50 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Daftar Mata Kuliah</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Daftar Jurusan</title>
 </head>
-<body class="bg-light">
-<div class="container mt-5">
-    <div class="card shadow-sm">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <h4 class="mb-0">Data Mata Kuliah</h4>
-            <a href="{{ route('matakuliah.create') }}" class="btn btn-primary btn-sm">+ Tambah Mata Kuliah</a>
-        </div>
-        <div class="card-body">
-            @if(session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
-            <table class="table table-bordered table-striped">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Nomor</th>
-                        <th>Kode Mata Kuliah</th>
-                        <th>Nama Mata Kuliah</th>
-                        <th>SKS</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse ($matakuliah as $index => $mk)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $mk->kode_matakuliah }}</td>
-                            <td>{{ $mk->nama_matakuliah }}</td>
-                            <td>{{ $mk->sks }}</td>
-                            <td>
-                                <a href="{{ route('matakuliah.show', $mk->id) }}" class="btn btn-info btn-sm text-white">Detail</a>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="text-center text-muted">Belum ada data mata kuliah.</td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
+<body>
+    <h1>Data Jurusan</h1>
+
+    @if (session('success'))
+        <p style="color: green;">{{ session('success') }}</p>
+    @endif
+
+    <a href="{{ route('jurusan.create') }}">Tambah Jurusan</a>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Kode Jurusan</th>
+                <th>Nama Jurusan</th>
+                <th>Jenjang</th>
+                <th>Akreditasi</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($jurusans as $jurusan)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $jurusan->kode }}</td>
+                    <td>{{ $jurusan->nama }}</td>
+                    <td>{{ $jurusan->jenjang }}</td>
+                    <td>{{ $jurusan->akreditasi }}</td>
+                    <td>{{ $jurusan->keterangan }}</td>
+                    <td>
+                        <a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a>
+                    </td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="7">Belum ada data jurusan.</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    <p>Jumlah data jurusan: {{ $jurusans->count() }}</p>
 </body>
 </html>
